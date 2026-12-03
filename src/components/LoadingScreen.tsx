@@ -24,75 +24,54 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
   const ready = progress >= 100;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060a14] text-slate-100 p-4 sm:p-6">
-      <div className="w-full max-w-4xl rounded-2xl border border-slate-800 bg-[#0b1222] p-5 sm:p-8 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+    <div className="fixed inset-0 z-50 flex justify-center bg-[#060a14] text-slate-100 p-2.5 sm:p-4 md:p-6 overflow-y-auto overflow-x-hidden touch-pan-y">
+      <div className="my-auto w-full max-w-4xl rounded-2xl border border-slate-800 bg-[#0b1222] p-3.5 sm:p-5 md:p-8 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-6 items-center">
         {/* Left: Official Optimum Mascot & Logo Lockup */}
-        <div className="md:col-span-5 flex flex-col items-center justify-center rounded-xl bg-[#070b16] border border-slate-800/80 p-5 relative overflow-hidden">
-          <img
-            src={OPTIMUM_LOGO_URL}
-            alt="Optimum Official Logo"
-            referrerPolicy="no-referrer"
-            className="w-24 h-16 object-contain mb-3"
-          />
+        <div className="md:col-span-5 flex flex-row md:flex-col items-center justify-center gap-3 md:gap-0 rounded-xl bg-[#070b16] border border-slate-800/80 p-2.5 sm:p-3.5 md:p-5 relative overflow-hidden">
           <img
             src={OPTIMUM_MASCOT_URL}
             alt="Optimum Official Mascot"
             referrerPolicy="no-referrer"
-            className="w-40 h-40 sm:w-48 sm:h-48 object-contain rounded-xl"
+            className="w-16 h-16 sm:w-24 sm:h-24 md:w-48 md:h-48 object-contain rounded-lg md:rounded-xl shrink-0 md:order-2"
           />
-          <div className="mt-3 text-xs text-slate-400 tracking-wide">
-            Official Optimum Character & Brand
+          <div className="flex flex-col items-start md:items-center md:contents min-w-0">
+            <img
+              src={OPTIMUM_LOGO_URL}
+              alt="Optimum Official Logo"
+              referrerPolicy="no-referrer"
+              className="w-14 h-9 sm:w-20 sm:h-12 md:w-24 md:h-16 object-contain mb-0.5 md:mb-3 md:order-1"
+            />
+            <div className="mt-0.5 md:mt-3 text-[11px] md:text-xs text-slate-400 tracking-wide md:order-3 leading-snug">
+              Official Optimum Character & Brand
+            </div>
           </div>
         </div>
 
         {/* Right: Game Intro & Launch */}
-        <div className="md:col-span-7 flex flex-col justify-between space-y-5">
+        <div className="md:col-span-7 flex flex-col justify-center space-y-3 sm:space-y-4 md:space-y-5 min-w-0">
           <div>
-            <div className="text-xs font-medium text-cyan-400 tracking-wider uppercase mb-1">
+            <div className="text-[10px] sm:text-xs font-medium text-cyan-400 tracking-wider uppercase mb-0.5 md:mb-1">
               3D Open-World Mobile Action
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-              Optimum GTA World
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight">
+              OPTIMUM WORLD
             </h1>
-            <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
-              Explore a 3D futuristic metropolis across RLNC District, mump2p
-              Highway, DeRAM Memory Center, DeROM Data Archive, and the Memory
-              Layer Central Hub. Drive street cars and Aero-Bikes, complete all
-              five district missions, and activate Optimum Headquarters.
-            </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-lg bg-[#11192e] border border-slate-800 py-2.5 px-2">
-              <div className="font-mono-num text-lg font-bold text-cyan-400">5</div>
-              <div className="text-[11px] text-slate-400">Story Missions</div>
-            </div>
-            <div className="rounded-lg bg-[#11192e] border border-slate-800 py-2.5 px-2">
-              <div className="font-mono-num text-lg font-bold text-amber-400">4</div>
-              <div className="text-[11px] text-slate-400">Cars & Bikes</div>
-            </div>
-            <div className="rounded-lg bg-[#11192e] border border-slate-800 py-2.5 px-2">
-              <div className="font-mono-num text-lg font-bold text-lime-400">
-                {completedCount}/5
-              </div>
-              <div className="text-[11px] text-slate-400">Completed</div>
-            </div>
+          <div className="inline-flex items-center justify-between rounded-lg bg-[#11192e] border border-slate-800 py-2 px-3.5">
+            <span className="text-xs text-slate-400">Missions Completed</span>
+            <span className="font-mono-num text-sm sm:text-base font-bold text-lime-400">
+              {completedCount}/5
+            </span>
           </div>
 
-          {/* Controls hint */}
-          <div className="text-xs text-slate-400 flex flex-wrap gap-x-3 gap-y-1">
-            <span>Touch: Left Joystick + Right Actions</span>
-            <span aria-hidden="true">·</span>
-            <span>Keyboard: WASD / Shift / Space / F</span>
-          </div>
-
-          {/* Loading progress or Enter City CTA */}
+          {/* Loading progress & Enter City CTA immediately below */}
           <div>
-            <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+            <div className="flex items-center justify-between text-[11px] md:text-xs text-slate-400 mb-1 md:mb-1.5">
               <span>{ready ? 'Metropolis Ready' : 'Streaming 3D Districts...'}</span>
               <span className="font-mono-num text-cyan-400">{progress}%</span>
             </div>
-            <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-4">
+            <div className="w-full h-1.5 md:h-2 rounded-full bg-slate-800 overflow-hidden mb-2 md:mb-4">
               <div
                 className="h-full bg-cyan-400 transition-all duration-300"
                 style={{ width: `${progress}%` }}
@@ -103,7 +82,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
               type="button"
               onClick={onStart}
               disabled={!ready}
-              className="w-full py-3.5 px-6 rounded-xl font-display text-base font-bold tracking-wide text-slate-950 bg-cyan-400 hover:bg-cyan-300 active:scale-[0.99] transition cursor-pointer disabled:opacity-50"
+              className="w-full py-2.5 sm:py-3 md:py-3.5 px-5 md:px-6 rounded-xl font-display text-sm sm:text-base font-bold tracking-wide text-slate-950 bg-cyan-400 hover:bg-cyan-300 active:scale-[0.99] transition cursor-pointer disabled:opacity-50"
             >
               {ready ? 'Enter Optimum City' : 'Loading 3D Engine...'}
             </button>
